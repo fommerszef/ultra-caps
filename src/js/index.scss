@@ -1,0 +1,76 @@
+/* Domyślne wartości — w Premiere nadpisuje je lib/theme.ts kolorami z aplikacji. */
+:root {
+  --uc-bg: rgb(30, 30, 30);
+  --uc-field: rgb(22, 22, 22);
+  --uc-layer: rgb(39, 39, 39);
+  --uc-hover: rgb(48, 48, 48);
+  --uc-active: rgb(56, 56, 56);
+  --uc-border: rgb(60, 60, 60);
+  --uc-border-strong: rgb(100, 100, 100);
+  --uc-divider: rgb(44, 44, 44);
+  --uc-text: rgb(235, 235, 235);
+  --uc-text-2: rgb(176, 176, 176);
+  --uc-text-3: rgb(122, 122, 122);
+  --uc-font-size: 12px;
+
+  /* Spectrum 2 — akcent i stany */
+  --uc-accent: rgb(59, 99, 251);
+  --uc-accent-hover: rgb(39, 77, 234);
+  --uc-accent-down: rgb(29, 62, 207);
+  --uc-focus: rgb(80, 130, 255);
+  --uc-positive: rgb(43, 178, 109);
+  --uc-negative: rgb(247, 92, 70);
+  --uc-notice: rgb(232, 162, 32);
+
+  --uc-radius-s: 4px;
+  --uc-radius-m: 7px;
+  --uc-control-h: 26px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--uc-bg);
+  color: var(--uc-text);
+  font-family: "Adobe Clean UX", "Adobe Clean", "Segoe UI", system-ui, sans-serif;
+  font-size: var(--uc-font-size);
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--uc-border);
+  border: 3px solid var(--uc-bg);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--uc-border-strong);
+}

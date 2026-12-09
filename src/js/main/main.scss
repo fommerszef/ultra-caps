@@ -1,0 +1,624 @@
+/* ULTRA CAPS — wygląd Premiere Pro 2026 (Spectrum 2, gęstość kompaktowa). */
+
+.uc-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* --- nagłówek ----------------------------------------------------------- */
+
+.uc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border-bottom: 1px solid var(--uc-divider);
+  flex: none;
+}
+
+.uc-header__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.uc-header__title {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uc-header__meta {
+  color: var(--uc-text-2);
+  font-size: 11px;
+}
+
+/* --- przewijana treść ----------------------------------------------------- */
+
+.uc-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.uc-section {
+  border-bottom: 1px solid var(--uc-divider);
+}
+
+.uc-section__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--uc-text);
+  font-weight: 700;
+  text-align: left;
+
+  &.is-collapsible {
+    cursor: default;
+    padding-left: 8px;
+
+    &:hover {
+      background: var(--uc-layer);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--uc-focus);
+    outline-offset: -2px;
+  }
+}
+
+.uc-chevron {
+  color: var(--uc-text-2);
+  transition: transform 120ms ease;
+  flex: none;
+
+  &.is-open {
+    transform: rotate(90deg);
+  }
+}
+
+.uc-section__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 12px 12px;
+}
+
+.uc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.uc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.uc-field__label {
+  color: var(--uc-text-2);
+  font-size: 11px;
+}
+
+.uc-field__hint,
+.uc-help {
+  color: var(--uc-text-3);
+  font-size: 11px;
+  margin: 0;
+}
+
+.uc-negative {
+  color: var(--uc-negative);
+}
+
+/* --- kontrolki ------------------------------------------------------------ */
+
+%control {
+  height: var(--uc-control-h);
+  border-radius: var(--uc-radius-m);
+  background: var(--uc-field);
+  border: 1px solid var(--uc-border);
+  transition: border-color 100ms ease, background-color 100ms ease;
+
+  &:hover:not(.is-disabled) {
+    border-color: var(--uc-border-strong);
+  }
+}
+
+.uc-picker {
+  position: relative;
+  min-width: 0;
+
+  select {
+    @extend %control;
+    width: 100%;
+    padding: 0 26px 0 9px;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:focus-visible {
+      border-color: var(--uc-focus);
+      box-shadow: 0 0 0 1px var(--uc-focus);
+    }
+
+    &:disabled {
+      color: var(--uc-text-3);
+    }
+
+    option {
+      background: var(--uc-layer);
+      color: var(--uc-text);
+    }
+  }
+}
+
+.uc-picker__icon {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--uc-text-2);
+  pointer-events: none;
+}
+
+.uc-textfield {
+  @extend %control;
+  width: 100%;
+  padding: 0 9px;
+  outline: none;
+  user-select: text;
+
+  &::placeholder {
+    color: var(--uc-text-3);
+  }
+
+  &:focus {
+    border-color: var(--uc-focus);
+    box-shadow: 0 0 0 1px var(--uc-focus);
+  }
+}
+
+.uc-textfield--area {
+  height: auto;
+  min-height: 52px;
+  padding: 6px 9px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.uc-number {
+  @extend %control;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: var(--uc-focus);
+    box-shadow: 0 0 0 1px var(--uc-focus);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 0 0 0 9px;
+    outline: none;
+    user-select: text;
+  }
+
+  &.is-disabled {
+    opacity: 0.45;
+  }
+}
+
+.uc-number__unit {
+  align-self: center;
+  color: var(--uc-text-3);
+  padding: 0 6px 0 4px;
+  font-size: 11px;
+}
+
+.uc-number__steppers {
+  display: flex;
+  flex-direction: column;
+  width: 18px;
+  border-left: 1px solid var(--uc-border);
+
+  button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--uc-text-2);
+
+    &:hover:not(:disabled) {
+      background: var(--uc-hover);
+      color: var(--uc-text);
+    }
+
+    &:active:not(:disabled) {
+      background: var(--uc-active);
+    }
+  }
+}
+
+/* Przełącznik segmentowy (Spectrum 2 segmented control). */
+.uc-segmented {
+  display: flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--uc-radius-m);
+  background: var(--uc-field);
+  border: 1px solid var(--uc-border);
+}
+
+.uc-segmented__item {
+  flex: 1;
+  height: calc(var(--uc-control-h) - 6px);
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--uc-text-2);
+  white-space: nowrap;
+
+  &:hover:not(:disabled):not(.is-selected) {
+    background: var(--uc-hover);
+    color: var(--uc-text);
+  }
+
+  &.is-selected {
+    background: var(--uc-active);
+    color: var(--uc-text);
+    font-weight: 700;
+  }
+
+  &:disabled {
+    color: var(--uc-text-3);
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--uc-focus);
+    outline-offset: 1px;
+  }
+}
+
+/* Ścieżki audio jako przełączniki (jak przyciski kierowania ścieżek). */
+.uc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.uc-chip {
+  min-width: 38px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--uc-radius-m);
+  border: 1px solid var(--uc-border);
+  background: var(--uc-field);
+  color: var(--uc-text-2);
+  font-weight: 700;
+  /* Długie nazwy ścieżek (np. „A1 · Głos prowadzącego”) z wielokropkiem. */
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: var(--uc-border-strong);
+    color: var(--uc-text);
+  }
+
+  &.is-selected {
+    background: var(--uc-accent);
+    border-color: var(--uc-accent);
+    color: #fff;
+
+    &:hover {
+      background: var(--uc-accent-hover);
+      border-color: var(--uc-accent-hover);
+    }
+  }
+
+  &.is-muted:not(.is-selected) {
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--uc-focus);
+    outline-offset: 1px;
+  }
+}
+
+.uc-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+}
+
+.uc-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 20px;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.is-disabled {
+    opacity: 0.45;
+  }
+}
+
+.uc-checkbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 3px;
+  border: 2px solid var(--uc-text-2);
+  color: transparent;
+  transition: background-color 100ms ease, border-color 100ms ease;
+
+  .uc-checkbox:hover & {
+    border-color: var(--uc-text);
+  }
+
+  input:checked + & {
+    background: var(--uc-accent);
+    border-color: var(--uc-accent);
+    color: #fff;
+  }
+
+  input:focus-visible + & {
+    box-shadow: 0 0 0 2px var(--uc-bg), 0 0 0 4px var(--uc-focus);
+  }
+}
+
+/* Przyciski: Spectrum 2 = kształt pigułki. */
+.uc-button {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 100ms ease, color 100ms ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--uc-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background: var(--uc-layer);
+    color: var(--uc-text-3);
+  }
+}
+
+.uc-button--wide {
+  width: 100%;
+}
+
+.uc-button--accent:not(:disabled) {
+  background: var(--uc-accent);
+  color: #fff;
+
+  &:hover {
+    background: var(--uc-accent-hover);
+  }
+
+  &:active {
+    background: var(--uc-accent-down);
+  }
+}
+
+.uc-button--secondary:not(:disabled) {
+  background: var(--uc-hover);
+  color: var(--uc-text);
+
+  &:hover {
+    background: var(--uc-active);
+  }
+}
+
+.uc-button--quiet {
+  align-self: flex-start;
+  height: 24px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--uc-text-2);
+  font-weight: 400;
+
+  &:hover:not(:disabled) {
+    background: var(--uc-hover);
+    color: var(--uc-text);
+  }
+}
+
+.uc-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 0;
+  border-radius: var(--uc-radius-m);
+  background: transparent;
+  color: var(--uc-text-2);
+
+  &:hover:not(:disabled) {
+    background: var(--uc-hover);
+    color: var(--uc-text);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--uc-active);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--uc-focus);
+  }
+}
+
+/* --- komunikaty i stopka ----------------------------------------------- */
+
+.uc-inline-alert {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 12px 0;
+  padding: 8px 10px;
+  border-radius: var(--uc-radius-m);
+  background: var(--uc-layer);
+  color: var(--uc-text);
+
+  svg {
+    color: var(--uc-notice);
+    flex: none;
+    margin-top: 1px;
+  }
+}
+
+.uc-inline-alert__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.uc-footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--uc-divider);
+}
+
+.uc-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--uc-text-2);
+}
+
+.uc-status__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uc-status__pct {
+  font-variant-numeric: tabular-nums;
+}
+
+.uc-status--positive,
+.uc-status--negative {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--uc-text);
+
+  svg {
+    flex: none;
+    margin-top: 1px;
+  }
+}
+
+.uc-status--positive svg {
+  color: var(--uc-positive);
+}
+
+.uc-status--negative svg {
+  color: var(--uc-negative);
+}
+
+.uc-status__text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  max-height: 96px;
+  overflow-y: auto;
+}
+
+/* Pasek postępu (Spectrum 2 meter / progress bar). */
+.uc-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--uc-hover);
+  overflow: hidden;
+}
+
+.uc-progress__fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--uc-accent);
+  transition: width 200ms ease;
+}
+
+.uc-status__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.uc-status__sub {
+  color: var(--uc-text-2);
+}
+
+/* Link w stylu Spectrum 2 (quiet). */
+.uc-link {
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--uc-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--uc-focus);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--uc-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
